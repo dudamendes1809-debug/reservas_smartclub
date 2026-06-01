@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube CCS - Reservas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Menu Lateral (Sidebar) Oculto por padrão -->
+<div class="menu-lateral" id="menuLateral">
+    <div class="fechar-menu" id="btnFecharMenu">&times;</div>
+    <div class="perfil-menu">
+        <h3>Olá, Visitante!</h3>
+        <p>Faça login para gerenciar suas reservas.</p>
+    </div>
+    <nav class="links-menu">
+        <a href="#" id="menuLinkLogin">🔐 Fazer Login</a>
+        <a href="#" id="menuLinkReservas">📅 Minhas Reservas</a>
+        <a href="#" id="menuLinkRegras">📋 Regras dos Espaços</a>
+        <a href="#" id="menuLinkSuporte">📞 Suporte / Contato</a>
+    </nav>
+</div>
+
+<!-- Camada escura de fundo quando o menu abrir -->
+<div class="overlay" id="overlayMenu"></div>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="menu-icon" id="btnMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <h1 class="logo">Clube CCS</h1>
+        <!-- Espaço reservado caso queira um botão de login rápido no topo depois -->
+        <div class="login-atalho" id="btnLoginAtalho">Entrar</div>
+    </header>
+
+    <!-- Filtros/Categorias dos Espaços -->
+    <nav class="categorias">
+        <button class="btn-categoria active">quiosques</button>
+        <button class="btn-categoria">mini salão</button>
+        <button class="btn-categoria">casarão</button>
+        <button class="btn-categoria">salão social</button>
+    </nav>
+
+    <!-- Banner / Carrossel Dinâmico -->
+    <main class="container">
+        <div class="carrossel">
+            <img src="imagens/logo_ccs.png" id="fotoEspaco" alt="Fotos dos espaços do clube">
+           <p class="legenda-foto" id="legendaEspaco">Bem-vindo ao Clube CCS!</p>
+        </div>
+
+        <!-- Parte inferior para ações -->
+        <div class="acoes-inferiores">
+            <button class="btn-reservar" id="btnReservar">Quero Reservar um Espaço</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

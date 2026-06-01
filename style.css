@@ -1,0 +1,250 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Cabeçalho igual ao protótipo */
+.header {
+    background-color: #2b3951;
+    width: 100%;
+    max-width: 450px; /* Limitando largura para parecer app mobile */
+    padding: 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: serif;
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.menu-icon span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: white;
+    border-radius: 3px;
+}
+
+.login-atalho {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Categorias */
+.categorias {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+    width: 100%;
+    max-width: 450px;
+    padding: 0 10px;
+    overflow-x: auto; /* Caso queira arrastar para o lado no celular */
+    justify-content: center;
+}
+
+.btn-categoria {
+    background-color: #2b3951;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-categoria.active {
+    background-color: #435775; /* Destaque para a categoria selecionada */
+}
+
+/* Ajuste no container principal para controlar o espaçamento vertical */
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+    gap: 20px; /* Garante uma distância mínima de 20px entre o carrossel e o botão inferior */
+}
+
+/* Forçando o carrossel a ter um tamanho fixo para não esticar com fotos verticais */
+.carrossel {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Fixamos a altura para ficar proporcional e caber na tela */
+    border: 2px solid #132d5e;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 0;
+    background-color: #ffffff;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(4, 40, 107, 0.829);
+}
+
+/* Isso vai fazer qualquer foto (vertical ou horizontal) se adaptar perfeitamente a esses 380px */
+.carrossel img {
+    width: 100% !important;  /* Força a largura total */
+    height: 100% !important; /* Força a altura total */
+    object-fit: cover; /* Recorta as sobras da foto sem distorcer ou esticar as pessoas/objetos */
+    display: block;
+    border: none;
+}
+
+/* Deixando a legenda fixa na parte inferior interna do carrossel */
+.legenda-foto {
+    position: absolute; /* Faz a legenda flutuar sobre a foto */
+    bottom: 0;          /* Cola no fundo do carrossel */
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #2b3951;
+    /* Fundo branco com transparência para aparecer a foto atrás dela */
+    background-color: rgba(255, 255, 255, 0.8); 
+    margin: 0;
+    /* Garante que a legenda acompanhe o arredondamento de baixo */
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+/* Garante que a área do botão não fique colada no final da página */
+.acoes-inferiores {
+    margin-top: 10px;
+    margin-bottom: 25px;
+    width: 100%;
+    text-align: center;
+}
+.btn-reservar {
+    background-color: #2b3951;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-reservar:hover {
+    background-color: #435775;
+}
+
+/* Menu Lateral */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: #2b3951;
+    z-index: 1000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.3);
+    
+    /* Esconde o menu para a esquerda */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Classe que o JavaScript vai colocar para fazer o menu aparecer */
+.menu-lateral.aberto {
+    transform: translateX(0);
+}
+
+/* Botão de Fechar (X) */
+.fechar-menu {
+    color: white;
+    font-size: 35px;
+    align-self: flex-end;
+    cursor: pointer;
+    line-height: 20px;
+    margin-bottom: 20px;
+}
+
+/* Área de perfil dentro do menu */
+.perfil-menu {
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.perfil-menu h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.perfil-menu p {
+    font-size: 13px;
+    color: #b9cedf;
+}
+
+/* Links do Menu */
+.links-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.links-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.links-menu a:hover {
+    background-color: #435775;
+}
+
+/* Fundo escurecido (Overlay) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none; /* Escondido por padrão */
+}
+
+.overlay.visivel {
+    display: block;
+}
